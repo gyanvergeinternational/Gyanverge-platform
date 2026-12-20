@@ -1,4 +1,3 @@
-
 function setLanguage(lang) {
   document.documentElement.lang = lang;
   document.body.classList.toggle("hindi", lang === "hi");
@@ -19,22 +18,27 @@ function setLanguage(lang) {
 }
 
 document.querySelectorAll(".lang-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    setLanguage(button.dataset.lang);
-  });
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
 });
 
 let savedLanguage = "en";
-
 try {
   savedLanguage = localStorage.getItem("gyanverge-language") || "en";
 } catch (error) {}
 
-setLanguage(savedLanguage);
+// Replace the old email-preview form with the published Google Form link.
+const enquiryForm = document.getElementById("enquiryForm");
+if (enquiryForm) {
+  enquiryForm.innerHTML = `
+    <div class="section-label" style="margin-bottom:12px" data-en="STUDENT ENQUIRY" data-hi="विद्यार्थी पूछताछ">STUDENT ENQUIRY</div>
+    <p style="font-size:14px;color:#53657a;margin:0 0 22px" data-en="Click below to open our secure enquiry form. A parent or guardian should submit the details." data-hi="हमारा पूछताछ फॉर्म खोलने के लिए नीचे क्लिक करें। जानकारी अभिभावक द्वारा भरी जानी चाहिए।">Click below to open our secure enquiry form. A parent or guardian should submit the details.</p>
+    <a class="btn btn-primary submit-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScpXTuVQit5LZh-FfWbNPHm5ANdQylCiARcbaVIjhSMP_MNyQ/viewform" target="_blank" rel="noopener noreferrer" data-en="Open Student Enquiry Form →" data-hi="विद्यार्थी पूछताछ फॉर्म खोलें →">Open Student Enquiry Form →</a>
+    <p class="form-note" data-en="Please share only necessary details. Do not enter a student's home address or other sensitive information." data-hi="केवल जरूरी जानकारी दें। विद्यार्थी का घर का पता या अन्य संवेदनशील जानकारी न भरें।">Please share only necessary details. Do not enter a student's home address or other sensitive information.</p>
+  `;
+}
 
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("mainNav");
-
 if (menuToggle && nav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("open");
@@ -50,33 +54,6 @@ if (menuToggle && nav) {
 }
 
 const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
-if (year) {
-  year.textContent = new Date().getFullYear();
-}
-
-const form = document.getElementById("enquiryForm");
-
-if (form) {
-  form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const data = new FormData(form);
-
-    const subject = encodeURIComponent("GYANVERGE Class Enquiry");
-
-    const body = encodeURIComponent(
-      "Name: " + data.get("name") +
-      "\nEmail: " + data.get("email") +
-      "\nCountry: " + data.get("country") +
-      "\nClass: " + data.get("level") +
-      "\nFormat: " + data.get("format") +
-      "\nMessage: " + data.get("message")
-    );
-
-    const email = "gyanvergeofficial@gmail.com";
-
-    window.location.href =
-      "mailto:" + email + "?subject=" + subject + "&body=" + body;
-  });
-}
+setLanguage(savedLanguage);
