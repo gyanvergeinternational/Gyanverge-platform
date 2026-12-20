@@ -49,3 +49,17 @@ if(notesClass&&notesSubjects){
  function renderNotesSubjects(){const grade=notesClass.value;notesSubjects.innerHTML=(subjectSets[grade]||[]).map(subject=>{const hasSample=grade==="8"&&subject==="Science";return `<article class="notes-subject-card"><h3>${subject}</h3><p>${hasSample?"Sample lesson available":"More notes are being prepared."}</p>${hasSample?'<a href="#sample-science-notes" class="notes-action">Open sample notes →</a>':'<span class="notes-coming">Coming soon</span>'}</article>`}).join("");document.getElementById("sample-science-notes").hidden=grade!=="8"}
  notesClass.addEventListener("change",renderNotesSubjects);renderNotesSubjects();
 }
+
+// Phase 8 — local practice quiz. Answers are checked in the browser; no data is collected.
+const gvQuiz=document.getElementById("gvQuiz");
+if(gvQuiz){
+ gvQuiz.addEventListener("submit",function(event){
+  event.preventDefault();
+  const correct={q1:"a",q2:"b",q3:"c",q4:"a",q5:"b"};
+  let score=0,answered=0;
+  Object.keys(correct).forEach(key=>{const chosen=gvQuiz.querySelector('input[name="'+key+'"]:checked');if(chosen){answered++;if(chosen.value===correct[key])score++;}});
+  const result=document.getElementById("quizResult");
+  if(answered<5){result.textContent="Please answer all 5 questions before submitting. ("+answered+"/5 answered)";return;}
+  result.textContent="Your score: "+score+"/5. "+(score===5?"Excellent work!":score>=3?"Good effort — review the notes and try again.":"Keep practising — read the sample notes and retry.");
+ });
+}

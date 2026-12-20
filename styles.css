@@ -49,3 +49,10 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(15,91,111,.24),transpar
 .sample-notes h4{color:#075c76;margin:22px 0 8px}.sample-notes p,.sample-notes li{line-height:1.75}.sample-intro{color:#4d6472}
 .notes-disclaimer{border-left:3px solid #14a9c0;padding-left:12px;color:#526a78;font-size:13px;margin-top:22px}
 @media(max-width:700px){.notes-subjects{grid-template-columns:1fr}.notes-library{padding:22px 16px}.sample-notes{padding:20px}}
+
+/* Phase 8 — assignments and quiz */
+.gv-quiz{max-width:850px}.quiz-question{border:1px solid rgba(104,221,238,.3);border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(5,22,36,.48);color:#eefaff}
+.quiz-question legend{font-weight:800;padding:0 6px;color:#fff}.quiz-question label{display:block;padding:8px 4px;cursor:pointer;color:#d6e8ee}
+.quiz-question input{accent-color:#18c7dc;margin-right:9px}.quiz-submit{border:0;border-radius:12px;padding:13px 22px;background:#16b9d0;color:#042331;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
+.quiz-result{font-weight:800;color:#9af4ff;padding:12px 0;min-height:24px}
+.notes-subject-card ol{padding-left:22px;color:#d6e8ee;line-height:1.8}
