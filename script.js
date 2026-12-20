@@ -132,3 +132,55 @@ if(printPlannerButton){printPlannerButton.addEventListener("click",function(){wi
  if(reset)reset.addEventListener("click",()=>{form.reset();document.getElementById("quizCentreResult").textContent="";});
  render();
 })();
+
+// Phase 14 — local-only learning dashboard. No account, server or tracking.
+(function(){
+ const name=document.getElementById("learnerDisplayName"), grade=document.getElementById("learnerClass");
+ const save=document.getElementById("saveLearnerProfile"), welcome=document.getElementById("studentWelcome");
+ const checks=[...document.querySelectorAll("#learningChecklist input[data-task]")];
+ const bar=document.getElementById("learningProgressBar"), caption=document.getElementById("learningProgressText");
+ const clear=document.getElementById("clearLearningProgress");
+ const profileKey="gv_local_learning_profile_v1", progressKey="gv_local_learning_progress_v1";
+ function read(key){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return {}}}
+ function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+ function updateWelcome(){const n=(name?.value||"").trim();welcome.textContent=n?`Welcome, ${n}! Ready for your next learning goal?`:"Welcome to your learning space."}
+ function updateProgress(){
+  const done=checks.filter(c=>c.checked).length, total=checks.length;
+  if(bar)bar.style.width=(total?done/total*100:0)+"%";
+  if(caption)caption.textContent=`${done} of ${total} tasks completed`;
+ }
+ const p=read(profileKey); if(p.name&&name)name.value=p.name;if(p.grade&&grade)grade.value=p.grade;updateWelcome();
+ const tasks=read(progressKey);checks.forEach(c=>{c.checked=!!tasks[c.dataset.task]});
+ updateProgress();
+ if(save)save.addEventListener("click",()=>{
+  const ok=write(profileKey,{name:(name?.value||"").trim(),grade:grade?.value||"Class 5"});
+  updateWelcome(); if(welcome)welcome.textContent=ok?"Your preferences are saved in this browser.":"Browser storage is unavailable; your preferences may not be saved.";
+ });
+ checks.forEach(c=>c.addEventListener("change",()=>{
+  const state={};checks.forEach(x=>state[x.dataset.task]=x.checked);write(progressKey,state);updateProgress();
+ }));
+ if(clear)clear.addEventListener("click",()=>{
+  try{localStorage.removeItem(progressKey);localStorage.removeItem(profileKey)}catch(e){}
+  checks.forEach(c=>c.checked=false);if(name)name.value="";if(grade)grade.selectedIndex=0;updateWelcome();updateProgress();
+ });
+})();
+
+// Phase 14 — interactive revision flashcards.
+(function(){
+ const cards=[
+  ["What is a rational number?","A number expressible as p/q, where p and q are integers and q is not zero."],
+  ["What is a force?","A push or pull that can change an object's motion, direction or shape. Its SI unit is the newton (N)."],
+  ["What is pressure?","Force acting per unit area. Its SI unit is the pascal (Pa)."],
+  ["What is active recall?","Trying to retrieve information from memory before checking notes or the textbook."],
+  ["What is biodiversity?","The variety of living organisms found in a place or across the planet."],
+  ["What is a linear equation in one variable?","An equation with one variable whose highest power is one, such as 3x + 5 = 20."]
+ ];
+ let index=0;const q=document.getElementById("flashcardQuestion"),a=document.getElementById("flashcardAnswer"),count=document.getElementById("flashcardCount");
+ const reveal=document.getElementById("revealFlashcard"),next=document.getElementById("nextFlashcard");
+ function show(){if(!q)return;q.textContent=cards[index][0];a.textContent=cards[index][1];a.hidden=true;count.textContent=`Card ${index+1} of ${cards.length}`;reveal.textContent="Reveal answer";}
+ if(reveal)reveal.addEventListener("click",()=>{a.hidden=!a.hidden;reveal.textContent=a.hidden?"Reveal answer":"Hide answer";});
+ if(next)next.addEventListener("click",()=>{index=(index+1)%cards.length;show();});
+ show();
+})();
+const printWorkbookButton=document.getElementById("printWorkbook");
+if(printWorkbookButton)printWorkbookButton.addEventListener("click",()=>window.print());

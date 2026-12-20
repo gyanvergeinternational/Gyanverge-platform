@@ -26,6 +26,7 @@
       <a href="#courses" data-en="Courses" data-hi="कोर्स">Courses</a>
       <a href="#course-explorer">Explore classes</a>
       <a href="#quiz-centre">Quiz Centre</a>
+      <a href="#student-space">My Learning</a>
       <a href="#programmes" data-en="Learning options" data-hi="सीखने के विकल्प">Learning options</a>
       <a href="#approach" data-en="Our approach" data-hi="हमारा तरीका">Our approach</a>
       <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
@@ -391,7 +392,58 @@
  <p class="privacy-note"><strong>Important:</strong> This section is a roadmap only. There is no student or teacher login yet, and no private dashboard or student data is being stored here. We will activate accounts only after a secure backend, database, access controls and privacy review are in place.</p>
 </section>
 
-  </main>
+  
+<section class="section notes-library" id="student-space">
+ <div class="section-heading"><div class="eyebrow">YOUR LEARNING SPACE</div><h2>My Learning Dashboard</h2><p>Set a display name and class, then tick off learning tasks as you complete them. This demo saves progress only in this browser on this device.</p></div>
+ <div class="student-profile">
+  <label for="learnerDisplayName">Display name (optional)<input id="learnerDisplayName" maxlength="30" autocomplete="off" placeholder="First name or nickname"></label>
+  <label for="learnerClass">My class<select id="learnerClass"><option value="Class 5">Class 5</option><option value="Class 6">Class 6</option><option value="Class 7">Class 7</option><option value="Class 8">Class 8</option><option value="Class 9">Class 9</option><option value="Class 10">Class 10</option><option value="Class 11">Class 11</option><option value="Class 12">Class 12</option></select></label>
+  <button type="button" class="quiz-submit" id="saveLearnerProfile">Save on this device</button>
+ </div>
+ <div class="student-welcome" id="studentWelcome" aria-live="polite">Welcome to your learning space.</div>
+ <h3 class="dashboard-subtitle">My learning checklist</h3>
+ <div class="progress-track"><div id="learningProgressBar"></div></div><p class="progress-caption" id="learningProgressText">0 of 6 tasks completed</p>
+ <div class="learning-checklist" id="learningChecklist">
+  <label><input type="checkbox" data-task="read"> Read one topic from Study Notes</label>
+  <label><input type="checkbox" data-task="summary"> Write a short summary in my notebook</label>
+  <label><input type="checkbox" data-task="practice"> Complete one practice worksheet</label>
+  <label><input type="checkbox" data-task="quiz"> Attempt a quiz and review my answers</label>
+  <label><input type="checkbox" data-task="doubts"> Note down doubts to ask a teacher</label>
+  <label><input type="checkbox" data-task="revision"> Revise a topic studied earlier</label>
+ </div>
+ <button type="button" class="quiz-reset" id="clearLearningProgress">Clear saved progress on this device</button>
+ <p class="privacy-note">Do not enter your full name, phone number, address, school ID or other private information. This is not a secure student account and does not sync across devices.</p>
+</section>
+<section class="section notes-library" id="flashcards">
+ <div class="section-heading"><div class="eyebrow">ACTIVE RECALL</div><h2>Quick Revision Flashcards</h2><p>Try to answer first, then reveal the explanation. Use Next to move through the cards.</p></div>
+ <div class="flashcard" aria-live="polite">
+  <span class="catalog-tag" id="flashcardCount">Card 1 of 6</span>
+  <h3 id="flashcardQuestion">What is a rational number?</h3>
+  <p id="flashcardAnswer" hidden>A number that can be written as p/q, where p and q are integers and q is not zero.</p>
+  <div class="flashcard-actions"><button type="button" class="quiz-submit" id="revealFlashcard">Reveal answer</button><button type="button" class="quiz-reset" id="nextFlashcard">Next card →</button></div>
+ </div>
+ <p class="privacy-note">Flashcards are a starter revision tool. Check definitions and examples against your prescribed textbook.</p>
+</section>
+<section class="section notes-library" id="practice-workbook">
+ <div class="section-heading"><div class="eyebrow">PRACTICE WORKBOOK</div><h2>Weekly Practice Pack</h2><p>Short practice prompts for independent learning. Write answers in your notebook, then discuss doubts with a teacher or parent.</p></div>
+ <div class="workbook-grid">
+  <article class="workbook-card"><span class="catalog-tag">Mathematics · Class 8</span><h3>Number & Algebra</h3><ol><li>Simplify: 2/3 + 1/6.</li><li>Find: (-3/5) × (10/9).</li><li>Solve: 4x − 7 = 21.</li><li>Write one real-life example of a rational number.</li></ol></article>
+  <article class="workbook-card"><span class="catalog-tag">Science · Class 8</span><h3>Concept Check</h3><ol><li>Give two useful roles of microorganisms.</li><li>Define force and name its SI unit.</li><li>Explain why pressure changes with area.</li><li>Write two ways to conserve biodiversity.</li></ol></article>
+  <article class="workbook-card"><span class="catalog-tag">English · General</span><h3>Reading & Writing</h3><ol><li>Read a page from your current textbook.</li><li>Write five unfamiliar words and meanings.</li><li>Summarise the page in 4–5 sentences.</li><li>Check spelling and punctuation.</li></ol></article>
+ </div>
+ <button type="button" class="quiz-submit" id="printWorkbook">Print / Save Practice Pack as PDF</button>
+</section>
+<section class="section notes-library" id="learning-guide">
+ <div class="section-heading"><div class="eyebrow">HOW TO USE GYANVERGE</div><h2>Your Learning Journey</h2><p>A simple path from choosing a topic to checking what you have understood.</p></div>
+ <div class="journey-grid">
+  <article><span>01</span><h3>Choose your class</h3><p>Open Course Explorer and filter by your class and subject.</p></article>
+  <article><span>02</span><h3>Learn the concept</h3><p>Read the available notes and make your own short summary.</p></article>
+  <article><span>03</span><h3>Practise</h3><p>Try the workbook questions and flashcards without looking at the answer first.</p></article>
+  <article><span>04</span><h3>Check progress</h3><p>Attempt a quiz, review mistakes and update your learning checklist.</p></article>
+ </div>
+</section>
+
+</main>
 
   <footer class="footer">
     <div class="section footer-main">

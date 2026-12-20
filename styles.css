@@ -117,3 +117,30 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(15,91,111,.24),transpar
 .quiz-centre-question input{accent-color:#16c3d8;margin-right:9px}
 @media(max-width:900px){.course-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.course-catalog{grid-template-columns:1fr}.explorer-controls{align-items:stretch;flex-direction:column}.explorer-controls select,.explorer-controls input{width:100%}}
+
+/* Phase 14 — student learning space, flashcards and practice workbook */
+.student-profile{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:20px 0}
+.student-profile label{display:flex;flex-direction:column;gap:7px;color:#e4faff;font-weight:700}
+.student-profile input,.student-profile select{padding:12px 14px;border-radius:10px;border:1px solid rgba(89,218,238,.5);background:#09283b;color:#fff;font:inherit;min-width:210px}
+.student-welcome{padding:15px 18px;border-radius:12px;background:rgba(20,170,195,.12);color:#a8f4ff;font-weight:800;margin:18px 0}
+.dashboard-subtitle{color:#f3fbfd;margin-top:24px}
+.progress-track{height:12px;background:#18333b;border-radius:20px;overflow:hidden;margin-top:14px}
+.progress-track>div{height:100%;width:0;background:linear-gradient(90deg,#0c9eb9,#61e2ef);transition:width .2s}
+.progress-caption{color:#b9d2d8;font-size:13px}
+.learning-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.learning-checklist label{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid rgba(104,221,238,.25);border-radius:11px;background:rgba(5,22,36,.48);color:#eafaff}
+.learning-checklist input{accent-color:#18c7dc;width:17px;height:17px}
+.flashcard{max-width:760px;padding:28px;border:1px solid rgba(104,221,238,.35);border-radius:18px;background:linear-gradient(145deg,rgba(14,54,70,.9),rgba(5,22,36,.8))}
+.flashcard h3{color:#fff;font-size:clamp(22px,3vw,30px);margin:22px 0}
+.flashcard p{color:#cce5eb;line-height:1.8;font-size:17px}
+.flashcard-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.workbook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
+.workbook-card{padding:21px;border:1px solid rgba(104,221,238,.28);border-radius:15px;background:rgba(5,22,36,.52);color:#eafaff}
+.workbook-card h3{color:#fff}.workbook-card ol{padding-left:22px;color:#d3e6eb;line-height:1.85}
+.journey-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.journey-grid article{padding:20px;border:1px solid rgba(104,221,238,.25);border-radius:14px;background:rgba(5,22,36,.5)}
+.journey-grid article>span{color:#67e1ef;font-weight:900;letter-spacing:.1em}
+.journey-grid h3{color:#fff;font-size:17px}.journey-grid p{color:#c4d9df;line-height:1.7;font-size:13px}
+@media(max-width:850px){.journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workbook-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.learning-checklist{grid-template-columns:1fr}.journey-grid{grid-template-columns:1fr}.student-profile{align-items:stretch;flex-direction:column}.student-profile input,.student-profile select{width:100%}}
+@media print{body *{visibility:hidden!important}#practice-workbook,#practice-workbook *{visibility:visible!important}#practice-workbook{position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#111!important;border:0!important}#practice-workbook h2,#practice-workbook h3,#practice-workbook p,#practice-workbook li{color:#111!important}#practice-workbook button{display:none!important}.workbook-card{background:#fff!important;border:1px solid #777!important}}
