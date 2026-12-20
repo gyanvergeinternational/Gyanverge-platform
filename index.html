@@ -443,6 +443,33 @@
  </div>
 </section>
 
+
+<section class="section notes-library" id="account-portal">
+ <div class="section-heading"><div class="eyebrow">GYANVERGE ACCOUNT AREA</div><h2>Student Sign In</h2>
+ <p>Secure account access is being prepared. For learners under 18, a parent or guardian must create and manage the account.</p></div>
+ <div class="backend-notice" id="backendStatus" role="status">Backend setup pending. Sign-in will become available after the adult project owner completes the free Firebase setup.</div>
+ <div class="account-panel">
+  <div class="account-tabs"><button type="button" class="account-tab active" data-panel="signin">Sign in</button><button type="button" class="account-tab" data-panel="register">Parent / Guardian registration</button></div>
+  <form id="gvSignInForm" class="account-form">
+   <label for="gvLoginEmail">Parent / guardian email</label><input id="gvLoginEmail" type="email" autocomplete="email" required>
+   <label for="gvLoginPassword">Password</label><input id="gvLoginPassword" type="password" autocomplete="current-password" required minlength="8">
+   <button class="quiz-submit" type="submit">Sign in</button>
+   <button class="account-link" id="gvResetPassword" type="button">Forgot password?</button>
+  </form>
+  <form id="gvRegisterForm" class="account-form" hidden>
+   <label for="gvGuardianEmail">Parent / guardian email</label><input id="gvGuardianEmail" type="email" autocomplete="email" required>
+   <label for="gvLearnerName">Learner first name or nickname</label><input id="gvLearnerName" type="text" maxlength="40" required>
+   <label for="gvLearnerClass">Learner class</label><select id="gvLearnerClass" required><option value="">Choose class</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select>
+   <label for="gvRegisterPassword">Create password (at least 8 characters)</label><input id="gvRegisterPassword" type="password" autocomplete="new-password" minlength="8" required>
+   <label class="account-consent"><input id="gvGuardianConsent" type="checkbox" required> I am the learner's parent or legal guardian and I agree to create and manage this account.</label>
+   <button class="quiz-submit" type="submit">Create account</button>
+  </form>
+  <div id="gvAccountMessage" class="account-message" aria-live="polite"></div>
+  <div id="gvSignedIn" class="signed-in-panel" hidden><h3>Account status</h3><p id="gvUserSummary"></p><button id="gvSignOut" class="quiz-reset" type="button">Sign out</button></div>
+ </div>
+ <p class="privacy-note">Teacher and administrator accounts cannot be self-created. No student account can access private course records until the project owner has reviewed and enabled the relevant security permissions. Never share passwords or verification codes.</p>
+</section>
+
 </main>
 
   <footer class="footer">
@@ -455,5 +482,6 @@
   <a class="privacy-footer-link" href="#privacy-safety">Privacy & Student Safety</a>
 </footer>
   <script src="script.js"></script>
+  <script type="module" src="firebase-app.js"></script>
 </body>
 </html>
