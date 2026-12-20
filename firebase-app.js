@@ -79,8 +79,14 @@ if (!firebaseReady) {
     try {
       const credential = await signInWithEmailAndPassword(auth, email, password);
       if (!credential.user.emailVerified) {
-        await signOut(auth);
-        return message("Please verify the parent/guardian email before signing in.", true);
+        try {
+          await sendEmailVerification(credential.user);
+          await signOut(auth);
+          return message("Verification email has been sent again. Check the parent/guardian Gmail Inbox, Spam and Promotions folders, then open the latest email and tap Verify Email.", true);
+        } catch (verificationError) {
+          await signOut(auth);
+          return message("Could not resend the verification email. Check internet connection, then try Sign in once more. If it still fails, ask the adult project owner to check Firebase Authentication email settings.", true);
+        }
       }
       message("Signed in successfully.");
     } catch (error) {
