@@ -41,3 +41,11 @@ if (enquiryForm) {
   `;
 }
 setLanguage("en");
+
+// Phase 7 — class selector for the starter notes library.
+const notesClass=document.getElementById("notesClass"),notesSubjects=document.getElementById("notesSubjects");
+if(notesClass&&notesSubjects){
+ const subjectSets={"5":["Mathematics","English","Environmental Studies"],"6":["Mathematics","Science","English"],"7":["Mathematics","Science","English"],"8":["Science","Mathematics","English"],"9":["Science","Mathematics","English"],"10":["Science","Mathematics","English"],"11":["Physics","Chemistry","Mathematics","Biology"],"12":["Physics","Chemistry","Mathematics","Biology"]};
+ function renderNotesSubjects(){const grade=notesClass.value;notesSubjects.innerHTML=(subjectSets[grade]||[]).map(subject=>{const hasSample=grade==="8"&&subject==="Science";return `<article class="notes-subject-card"><h3>${subject}</h3><p>${hasSample?"Sample lesson available":"More notes are being prepared."}</p>${hasSample?'<a href="#sample-science-notes" class="notes-action">Open sample notes →</a>':'<span class="notes-coming">Coming soon</span>'}</article>`}).join("");document.getElementById("sample-science-notes").hidden=grade!=="8"}
+ notesClass.addEventListener("change",renderNotesSubjects);renderNotesSubjects();
+}
