@@ -89,3 +89,11 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(15,91,111,.24),transpar
 .faq-stack details p{line-height:1.7;color:#c9dce4;margin:12px 0 0}
 @media(max-width:760px){.pathway-grid{grid-template-columns:1fr}.planner-controls{align-items:stretch;flex-direction:column}.planner-controls input,.planner-controls select{width:100%}}
 @media print{body *{visibility:hidden!important}#study-planner,#study-planner *{visibility:visible!important}#study-planner{position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#111!important;border:0!important}#study-planner h2,#study-planner p,#study-planner td,#study-planner th{color:#111!important}#study-planner .planner-controls button{display:none!important}.planner-table{color:#111!important}.planner-table th,.planner-table td{border:1px solid #777!important;color:#111!important}}
+
+/* Phase 12 — expanded chapter notes and study skills */
+.chapter-list{display:grid;gap:13px}
+.chapter-list details{padding:18px 21px;border:1px solid rgba(104,221,238,.28);border-radius:14px;background:rgba(5,22,36,.52);color:#eafaff}
+.chapter-list summary{cursor:pointer;font-weight:800;color:#fff;font-size:17px}
+.chapter-list h4{color:#9af4ff;margin:18px 0 7px}
+.chapter-list p,.chapter-list li{color:#d4e5ec;line-height:1.75}
+.chapter-list ul{padding-left:22px}
