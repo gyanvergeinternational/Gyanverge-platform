@@ -29,3 +29,11 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(15,91,111,.24),transpar
 .faq-list{border-color:#24444a}.faq-list details{border-color:#24444a}.faq-list summary{color:#e5f3f4}.faq-list p{color:#aec2c5}
 .footer{background:#030a0d;border-top:1px solid #173b42}.footer-link{color:#63deef}
 @media(max-width:700px){.nav{background:#08191e;border-top:1px solid #1e4148;box-shadow:0 15px 25px #0009}.nav-cta{background:#087e9e}.brand-logo{width:48px;height:44px}}
+
+/* Phase 6: Learning Centre responsive cards */
+.learning-hub{background:linear-gradient(145deg,#07121d,#0b1c2b 58%,#092536);color:#f4fbff;border-top:1px solid rgba(65,211,231,.16);border-bottom:1px solid rgba(65,211,231,.16)}
+.learning-hub .section-heading h2,.learning-hub .section-heading p{color:#f4fbff}
+.learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.learning-card{padding:25px;border:1px solid rgba(91,218,239,.2);border-radius:18px;background:linear-gradient(150deg,rgba(18,48,67,.92),rgba(8,25,39,.96));box-shadow:0 14px 36px rgba(0,0,0,.16)}
+.learning-icon{font-size:30px}.learning-card h3{color:#f7fcff;margin:16px 0 8px}.learning-card p{color:#b9cbd6;line-height:1.7}.resource-status{display:inline-block;margin-top:10px;padding:6px 11px;border-radius:99px;background:rgba(49,205,226,.12);color:#66e2f1;font-size:12px;font-weight:700}.learning-note{margin-top:22px;color:#a9bdc9;font-size:13px;line-height:1.7}
+@media(max-width:760px){.learning-grid{grid-template-columns:1fr}.learning-card{padding:20px}}
