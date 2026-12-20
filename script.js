@@ -63,3 +63,7 @@ if(gvQuiz){
   result.textContent="Your score: "+score+"/5. "+(score===5?"Excellent work!":score>=3?"Good effort — review the notes and try again.":"Keep practising — read the sample notes and retry.");
  });
 }
+
+// Phase 11 — printable weekly planner (no data is uploaded or stored).
+const printPlannerButton=document.getElementById("printPlanner");
+if(printPlannerButton){printPlannerButton.addEventListener("click",function(){window.print();});}

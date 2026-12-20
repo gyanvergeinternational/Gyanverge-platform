@@ -71,3 +71,21 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(15,91,111,.24),transpar
 .portal-grid .notes-subject-card h3{font-size:18px}
 .portal-grid .notes-subject-card p{line-height:1.7}
 @media(max-width:760px){.portal-grid{grid-template-columns:1fr}}
+
+/* Phase 11 — complete learning platform structure */
+.pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pathway-grid .notes-subject-card{min-height:230px}
+.pathway-grid ul{color:#d6e8ee;line-height:1.8;padding-left:22px}
+.planner-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.planner-controls label{font-weight:700;color:#e4faff}
+.planner-controls input,.planner-controls select{padding:12px 14px;border-radius:10px;border:1px solid rgba(89,218,238,.5);background:#09283b;color:#fff;font:inherit}
+.planner-table-wrap{overflow-x:auto}
+.planner-table{width:100%;border-collapse:collapse;color:#eafaff;min-width:650px}
+.planner-table th,.planner-table td{padding:13px;border:1px solid rgba(104,221,238,.25);text-align:left}
+.planner-table th{background:rgba(20,170,195,.2);color:#a8f4ff}
+.faq-stack{display:grid;gap:12px}
+.faq-stack details{padding:17px 20px;border:1px solid rgba(104,221,238,.28);border-radius:13px;background:rgba(5,22,36,.5);color:#eafaff}
+.faq-stack summary{cursor:pointer;font-weight:800;color:#fff}
+.faq-stack details p{line-height:1.7;color:#c9dce4;margin:12px 0 0}
+@media(max-width:760px){.pathway-grid{grid-template-columns:1fr}.planner-controls{align-items:stretch;flex-direction:column}.planner-controls input,.planner-controls select{width:100%}}
+@media print{body *{visibility:hidden!important}#study-planner,#study-planner *{visibility:visible!important}#study-planner{position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#111!important;border:0!important}#study-planner h2,#study-planner p,#study-planner td,#study-planner th{color:#111!important}#study-planner .planner-controls button{display:none!important}.planner-table{color:#111!important}.planner-table th,.planner-table td{border:1px solid #777!important;color:#111!important}}
