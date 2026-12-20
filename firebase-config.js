@@ -1,13 +1,13 @@
-// Copy values from the Firebase Console > Project settings > Your apps > Web app.
-// This file is public with the website. Firebase web config is not a password.
-// Never put service-account JSON, private keys, or admin credentials here.
+// GYANVERGE International Firebase web app configuration.
+// This client config is public by design. Never place passwords,
+// service-account JSON, private keys, or admin credentials in this file.
 export const firebaseConfig = {
-  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_FIREBASE_APP_ID"
+  apiKey: "AIzaSyDeLNLCHYy9RouKrZGwx-6vKmd8uynoBlg",
+  authDomain: "gyanverge-international.firebaseapp.com",
+  projectId: "gyanverge-international",
+  storageBucket: "gyanverge-international.firebasestorage.app",
+  messagingSenderId: "1027654980583",
+  appId: "1:1027654980583:web:677e030a018ddaa068a342"
 };
 
-export const firebaseReady = Object.values(firebaseConfig).every(
-  value => typeof value === "string" && value.length > 0 && !value.startsWith("PASTE_")
-);
+export const firebaseReady = true;
