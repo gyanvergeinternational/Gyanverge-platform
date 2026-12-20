@@ -67,3 +67,68 @@ if(gvQuiz){
 // Phase 11 — printable weekly planner (no data is uploaded or stored).
 const printPlannerButton=document.getElementById("printPlanner");
 if(printPlannerButton){printPlannerButton.addEventListener("click",function(){window.print();});}
+
+// Phase 13 — searchable course catalogue.
+(function(){
+ const grade=document.getElementById("gradeFilter"), search=document.getElementById("courseSearch");
+ const cards=[...document.querySelectorAll("#courseCatalog .catalog-card")], empty=document.getElementById("catalogEmpty");
+ function filterCourses(){
+  if(!grade||!search)return;
+  const g=grade.value, q=search.value.trim().toLowerCase(); let shown=0;
+  cards.forEach(card=>{
+   const grades=(card.dataset.grade||"").split(" ");
+   const matchGrade=g==="all"||grades.includes(g);
+   const matchText=(card.dataset.subject+" "+card.textContent).toLowerCase().includes(q);
+   const visible=matchGrade&&matchText; card.hidden=!visible; if(visible)shown++;
+  });
+  if(empty)empty.hidden=shown!==0;
+ }
+ if(grade&&search){grade.addEventListener("change",filterCourses);search.addEventListener("input",filterCourses);filterCourses();}
+})();
+
+// Phase 13 — quiz centre: browser-only scoring, no answers or personal data are transmitted.
+(function(){
+ const form=document.getElementById("quizCentreForm"), holder=document.getElementById("quizCentreQuestions");
+ if(!form||!holder)return;
+ const quizzes={
+  science:{title:"Class 8 Science",questions:[
+   ["Which microorganism is commonly used in bread making?",["Yeast","Moss","Earthworm"],0],
+   ["Which process supplies water to crops?",["Harvesting","Irrigation","Storage"],1],
+   ["What is the process of cutting mature crops?",["Sowing","Weeding","Harvesting"],2],
+   ["Which of these is a nitrogen-fixing bacterium?",["Rhizobium","Lactobacillus","Plasmodium"],0],
+   ["Pressure is force acting per unit of what?",["Volume","Area","Mass"],1]
+  ]},
+  maths:{title:"Class 8 Mathematics",questions:[
+   ["Which fraction is equivalent to 1/2?",["2/3","3/6","4/6"],1],
+   ["What is 1/2 + 1/3?",["5/6","2/5","1/6"],0],
+   ["Solve: 3x + 5 = 20.",["x = 3","x = 5","x = 7"],1],
+   ["The additive identity for rational numbers is:",["0","1","-1"],0],
+   ["What is (-2/3) × (3/4)?",["1/2","-1/2","-2/7"],1]
+  ]},
+  study:{title:"Study Skills",questions:[
+   ["What is active recall?",["Re-reading only","Trying to remember without looking","Copying a page"],1],
+   ["What is a useful way to revise over time?",["Spaced review","Only last-minute study","Skipping practice"],0],
+   ["When stuck on a topic, what should you do?",["Hide the doubt","Ask a teacher for help","Stop learning"],1],
+   ["Why check mistakes after practice?",["To understand what to improve","To avoid all questions","To compare with others"],0],
+   ["A balanced study routine should include:",["No breaks","Rest and recreation","Studying all night"],1]
+  ]}
+ };
+ let current="science";
+ function render(){
+  const quiz=quizzes[current];
+  holder.innerHTML=quiz.questions.map((q,i)=>`<fieldset class="quiz-centre-question"><legend>${i+1}. ${q[0]}</legend>${q[1].map((option,j)=>`<label><input type="radio" name="qc${i}" value="${j}"> ${option}</label>`).join("")}</fieldset>`).join("");
+  document.getElementById("quizCentreResult").textContent="";
+  document.querySelectorAll(".quiz-tab").forEach(b=>b.classList.toggle("active",b.dataset.quiz===current));
+ }
+ document.querySelectorAll(".quiz-tab").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.quiz;render();}));
+ form.addEventListener("submit",e=>{
+  e.preventDefault(); const questions=quizzes[current].questions; let score=0,answered=0;
+  questions.forEach((q,i)=>{const selected=form.querySelector(`input[name="qc${i}"]:checked`);if(selected){answered++;if(Number(selected.value)===q[2])score++;}});
+  const result=document.getElementById("quizCentreResult");
+  if(answered<questions.length){result.textContent=`Please answer all ${questions.length} questions. (${answered}/${questions.length} answered)`;return;}
+  result.textContent=`${quizzes[current].title}: ${score}/${questions.length}. `+(score===questions.length?"Excellent work!":score>=3?"Good effort — review the notes and try again.":"Keep practising and retry when ready.");
+ });
+ const reset=document.getElementById("quizCentreReset");
+ if(reset)reset.addEventListener("click",()=>{form.reset();document.getElementById("quizCentreResult").textContent="";});
+ render();
+})();

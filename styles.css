@@ -97,3 +97,23 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(15,91,111,.24),transpar
 .chapter-list h4{color:#9af4ff;margin:18px 0 7px}
 .chapter-list p,.chapter-list li{color:#d4e5ec;line-height:1.75}
 .chapter-list ul{padding-left:22px}
+
+/* Phase 13 — consolidated course catalogue and quiz centre */
+.explorer-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+.explorer-controls label{font-weight:700;color:#e4faff}
+.explorer-controls select,.explorer-controls input{padding:12px 14px;border-radius:10px;border:1px solid rgba(89,218,238,.5);background:#09283b;color:#fff;font:inherit;min-width:190px}
+.course-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.catalog-card{padding:21px;border:1px solid rgba(104,221,238,.3);border-radius:16px;background:rgba(5,22,36,.55);color:#eafaff}
+.catalog-card h3{color:#fff;margin:10px 0}.catalog-card p{color:#d2e3ea;line-height:1.65;min-height:76px}
+.catalog-card a{color:#9af4ff;font-weight:700;text-decoration:none}
+.catalog-tag{display:inline-block;border-radius:30px;padding:6px 10px;background:rgba(31,195,215,.16);color:#a8f4ff;font-size:12px;font-weight:800}
+.quiz-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.quiz-tab,.quiz-reset{padding:11px 15px;border:1px solid rgba(104,221,238,.4);border-radius:10px;background:rgba(5,22,36,.6);color:#eafaff;font:inherit;font-weight:700;cursor:pointer}
+.quiz-tab.active{background:#16b9d0;color:#062532}
+.quiz-reset{margin:12px 0 0 8px}
+.quiz-centre-question{padding:17px 20px;margin:13px 0;border:1px solid rgba(104,221,238,.28);border-radius:14px;background:rgba(5,22,36,.5);color:#eafaff}
+.quiz-centre-question legend{font-weight:800;color:#fff;padding:0 6px}
+.quiz-centre-question label{display:block;padding:7px 3px;cursor:pointer}
+.quiz-centre-question input{accent-color:#16c3d8;margin-right:9px}
+@media(max-width:900px){.course-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.course-catalog{grid-template-columns:1fr}.explorer-controls{align-items:stretch;flex-direction:column}.explorer-controls select,.explorer-controls input{width:100%}}

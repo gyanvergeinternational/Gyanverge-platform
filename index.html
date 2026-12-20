@@ -24,6 +24,8 @@
     <nav class="nav" id="mainNav">
       <a href="#learning-hub" data-en="Learning Centre" data-hi="लर्निंग सेंटर">Learning Centre</a>
       <a href="#courses" data-en="Courses" data-hi="कोर्स">Courses</a>
+      <a href="#course-explorer">Explore classes</a>
+      <a href="#quiz-centre">Quiz Centre</a>
       <a href="#programmes" data-en="Learning options" data-hi="सीखने के विकल्प">Learning options</a>
       <a href="#approach" data-en="Our approach" data-hi="हमारा तरीका">Our approach</a>
       <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
@@ -324,6 +326,54 @@
   <details><summary>Can I submit assignments online?</summary><p>Not yet. Complete the starter worksheet in your notebook and review it with a parent, guardian or teacher. Do not send private student information through public pages.</p></details>
   <details><summary>Are live classes available now?</summary><p>Contact GYANVERGE through the parent enquiry section to confirm current teaching availability, subject and timetable.</p></details>
   <details><summary>How do I ask a question?</summary><p>A parent or guardian can use the Parent Enquiry section or contact gyanvergeofficial@gmail.com.</p></details>
+ </div>
+</section>
+
+
+<section class="section notes-library" id="course-explorer">
+ <div class="section-heading"><div class="eyebrow">COURSE EXPLORER</div><h2>Find Your Class & Subjects</h2><p>Explore the learning areas available across Classes 5–12. This catalogue is a learning guide; chapter availability is shown separately in the notes library.</p></div>
+ <div class="explorer-controls">
+  <label for="gradeFilter">Select class</label>
+  <select id="gradeFilter"><option value="all">All classes</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option><option value="exam">Competitive exam foundation</option></select>
+  <label for="courseSearch">Search subject</label><input id="courseSearch" type="search" placeholder="e.g. Science, Physics, English">
+ </div>
+ <div class="course-catalog" id="courseCatalog">
+  <article class="catalog-card" data-grade="5 6 7 8" data-subject="mathematics"><span class="catalog-tag">Classes 5–8</span><h3>Mathematics</h3><p>Number sense, arithmetic, fractions, geometry, measurement and problem solving.</p><a href="#study-notes">Open learning resources →</a></article>
+  <article class="catalog-card" data-grade="5 6 7 8" data-subject="science evs"><span class="catalog-tag">Classes 5–8</span><h3>Science / EVS</h3><p>Observation, environment, materials, living things and introductory scientific ideas.</p><a href="#chapter-library">Explore sample chapters →</a></article>
+  <article class="catalog-card" data-grade="5 6 7 8 9 10 11 12" data-subject="english"><span class="catalog-tag">Classes 5–12</span><h3>English</h3><p>Reading comprehension, vocabulary, grammar, writing and communication.</p><a href="#study-skills">Study skills →</a></article>
+  <article class="catalog-card" data-grade="5 6 7 8 9 10" data-subject="social science"><span class="catalog-tag">Classes 5–10</span><h3>Social Science</h3><p>History, geography, civics and introductory economics according to class level.</p><a href="#course-pathways">Explore pathway →</a></article>
+  <article class="catalog-card" data-grade="9 10" data-subject="mathematics"><span class="catalog-tag">Classes 9–10</span><h3>Mathematics</h3><p>Algebra, geometry, number systems, statistics and applied problem solving.</p><a href="#enquiry">Ask about classes →</a></article>
+  <article class="catalog-card" data-grade="9 10" data-subject="science"><span class="catalog-tag">Classes 9–10</span><h3>Science</h3><p>Physics, chemistry and biology foundations with diagrams and practical understanding.</p><a href="#enquiry">Ask about classes →</a></article>
+  <article class="catalog-card" data-grade="11 12" data-subject="physics"><span class="catalog-tag">Classes 11–12</span><h3>Physics</h3><p>Mechanics, electricity, waves, optics and modern physics, as per syllabus.</p><a href="#enquiry">Ask about classes →</a></article>
+  <article class="catalog-card" data-grade="11 12" data-subject="chemistry"><span class="catalog-tag">Classes 11–12</span><h3>Chemistry</h3><p>Physical, organic and inorganic chemistry foundations.</p><a href="#enquiry">Ask about classes →</a></article>
+  <article class="catalog-card" data-grade="11 12" data-subject="biology"><span class="catalog-tag">Classes 11–12</span><h3>Biology</h3><p>Cell biology, physiology, genetics, ecology and life science concepts.</p><a href="#enquiry">Ask about classes →</a></article>
+  <article class="catalog-card" data-grade="11 12" data-subject="mathematics"><span class="catalog-tag">Classes 11–12</span><h3>Mathematics</h3><p>Functions, algebra, calculus, coordinate geometry and statistics.</p><a href="#enquiry">Ask about classes →</a></article>
+  <article class="catalog-card" data-grade="exam" data-subject="competitive exams foundation"><span class="catalog-tag">Exam foundation</span><h3>Competitive Exam Foundation</h3><p>Concept building, reasoning, topic-wise practice and planned revision.</p><a href="#enquiry">Ask about exam support →</a></article>
+ </div>
+ <p class="privacy-note" id="catalogEmpty" hidden>No matching subject found. Try another class or search term.</p>
+</section>
+<section class="section notes-library" id="quiz-centre">
+ <div class="section-heading"><div class="eyebrow">PRACTICE & SELF-ASSESSMENT</div><h2>Quiz Centre</h2><p>Choose a starter quiz, answer every question and check your score instantly. Your answers are checked in this browser only.</p></div>
+ <div class="quiz-tabs">
+  <button type="button" class="quiz-tab active" data-quiz="science">Class 8 Science</button>
+  <button type="button" class="quiz-tab" data-quiz="maths">Class 8 Mathematics</button>
+  <button type="button" class="quiz-tab" data-quiz="study">Study Skills</button>
+ </div>
+ <form id="quizCentreForm" class="gv-quiz">
+  <div id="quizCentreQuestions"></div>
+  <button type="submit" class="quiz-submit">Check my answers</button>
+  <button type="button" id="quizCentreReset" class="quiz-reset">Reset quiz</button>
+  <p id="quizCentreResult" class="quiz-result" aria-live="polite"></p>
+ </form>
+ <p class="privacy-note">These are short starter quizzes, not official school or competitive examination tests. Scores are not stored or sent anywhere.</p>
+</section>
+<section class="section notes-library" id="resource-map">
+ <div class="section-heading"><div class="eyebrow">YOUR LEARNING HOME</div><h2>Learning Resource Directory</h2><p>Quick access to the main study tools already available on GYANVERGE.</p></div>
+ <div class="notes-subjects">
+  <article class="notes-subject-card"><h3>Study Notes</h3><p>Open the class selector and available sample chapter notes.</p><a class="notes-action" href="#study-notes">Open notes →</a></article>
+  <article class="notes-subject-card"><h3>Assignments</h3><p>Use the starter worksheet and write answers in your notebook.</p><a class="notes-action" href="#assignments">Open worksheet →</a></article>
+  <article class="notes-subject-card"><h3>Quizzes</h3><p>Try the original quick quiz and the new quiz centre.</p><a class="notes-action" href="#quiz-centre">Open quiz centre →</a></article>
+  <article class="notes-subject-card"><h3>Weekly Planner</h3><p>Organise a balanced weekly study routine and print it.</p><a class="notes-action" href="#study-planner">Open planner →</a></article>
  </div>
 </section>
 
