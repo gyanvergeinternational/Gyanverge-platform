@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gyanvergeinternational.github.io/Gyanverge-platform/sitemap.xml

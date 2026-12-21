@@ -1,0 +1,26 @@
+GYANVERGE INTERNATIONAL — MULTI-PAGE PLATFORM UPDATE
+
+UPLOAD
+1. Extract this ZIP.
+2. Upload ALL files and folders inside this extracted folder to the ROOT of the existing GitHub repository: gyanvergeinternational/Gyanverge-platform.
+3. Choose to replace files with the same names and commit to branch main. Do not upload the outer ZIP itself.
+4. Keep GitHub Pages set to main / (root).
+
+WHAT CHANGES
+- Separate pages: Home, Learning Centre, Courses, Exam Prep, Study Material, Quiz Centre, Student Login, Student Dashboard, About, Contact and Privacy.
+- Shared navigation links open separate HTML pages.
+- New homepage with course pathways, calls to action and social/contact area.
+- Existing Firebase config, account script, Firestore rules, logo and staff portal preview are retained.
+- sitemap.xml and robots.txt included for search discovery.
+
+IMPORTANT
+- The student sign-in page uses the existing Firebase configuration and email/password flow. It does not create teacher/admin privileges.
+- Student dashboard is currently a navigation/learning hub, not a fully connected private LMS.
+- Instagram, YouTube, Facebook, Telegram and LinkedIn links are blank placeholders in social-links.js. Add only official public profile URLs when available. WhatsApp and email are already connected.
+- No payment, billing or paid hosting is needed for this static GitHub Pages update.
+- Keep firestore.rules restrictive; never publish service-account keys or passwords.
+
+TEST AFTER PUBLISH
+Open: https://gyanvergeinternational.github.io/Gyanverge-platform/
+Then test Courses, Exam Prep, Study Material, Quiz Centre, Student Login and Contact from the top menu.
+Sitemap: https://gyanvergeinternational.github.io/Gyanverge-platform/sitemap.xml
