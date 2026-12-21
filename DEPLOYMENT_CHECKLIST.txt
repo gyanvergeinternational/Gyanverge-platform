@@ -1,0 +1,15 @@
+GYANVERGE RELEASE CHECKLIST
+
+[ ] Extract ZIP
+[ ] Upload all extracted contents to repository root
+[ ] Commit to main
+[ ] Confirm GitHub Pages uses main / (root)
+[ ] Open homepage on phone
+[ ] Test each navigation page
+[ ] Test WhatsApp and email
+[ ] Test parent/guardian registration and verification email
+[ ] Test sign-in, dashboard redirect and sign-out
+[ ] Verify published Firestore rules in Firebase Console
+[ ] Submit sitemap.xml in Search Console
+
+Do not treat the staff portal preview as an active admin system. Do not upload student records until Firebase rules and access controls are verified.

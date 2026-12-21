@@ -103,6 +103,11 @@ if (!firebaseReady) {
 
   onAuthStateChanged(auth, async user => {
     if (user && user.emailVerified) {
+      const requestedNext = new URLSearchParams(window.location.search).get("next");
+      if (requestedNext === "dashboard.html") {
+        window.location.replace("dashboard.html");
+        return;
+      }
       signedInPanel.hidden = false;
       signInForm.hidden = true;
       registerForm.hidden = true;

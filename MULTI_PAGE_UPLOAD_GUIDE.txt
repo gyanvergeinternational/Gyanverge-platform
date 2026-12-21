@@ -1,26 +1,36 @@
-GYANVERGE INTERNATIONAL — MULTI-PAGE PLATFORM UPDATE
+GYANVERGE INTERNATIONAL — MULTI-PAGE WEBSITE UPDATE
 
-UPLOAD
-1. Extract this ZIP.
-2. Upload ALL files and folders inside this extracted folder to the ROOT of the existing GitHub repository: gyanvergeinternational/Gyanverge-platform.
-3. Choose to replace files with the same names and commit to branch main. Do not upload the outer ZIP itself.
-4. Keep GitHub Pages set to main / (root).
+PACKAGE CONTENTS
+This ZIP contains the complete website file set. Extract the ZIP first. Upload the CONTENTS (not the outer ZIP) directly into the ROOT of: gyanvergeinternational/Gyanverge-platform. Keep all files together in the same root folder.
 
-WHAT CHANGES
-- Separate pages: Home, Learning Centre, Courses, Exam Prep, Study Material, Quiz Centre, Student Login, Student Dashboard, About, Contact and Privacy.
-- Shared navigation links open separate HTML pages.
-- New homepage with course pathways, calls to action and social/contact area.
-- Existing Firebase config, account script, Firestore rules, logo and staff portal preview are retained.
-- sitemap.xml and robots.txt included for search discovery.
+GITHUB UPLOAD (ANDROID OR DESKTOP)
+1. Open https://github.com/gyanvergeinternational/Gyanverge-platform
+2. Open the Code tab.
+3. Choose Add file → Upload files.
+4. Extract this ZIP on your device. Select every file inside the extracted folder.
+5. Drag/drop or select the files. If asked to replace files with the same names, replacement is expected for this update. Do not delete the repository or change its visibility.
+6. Scroll to Commit changes. Commit directly to the main branch with message: Publish GYANVERGE multi-page website update.
+7. Wait for GitHub Pages deployment, then open https://gyanvergeinternational.github.io/Gyanverge-platform/ and refresh.
+8. Test the navigation and all pages listed below.
 
-IMPORTANT
-- The student sign-in page uses the existing Firebase configuration and email/password flow. It does not create teacher/admin privileges.
-- Student dashboard is currently a navigation/learning hub, not a fully connected private LMS.
-- Instagram, YouTube, Facebook, Telegram and LinkedIn links are blank placeholders in social-links.js. Add only official public profile URLs when available. WhatsApp and email are already connected.
-- No payment, billing or paid hosting is needed for this static GitHub Pages update.
-- Keep firestore.rules restrictive; never publish service-account keys or passwords.
+GITHUB PAGES
+Settings → Pages → Build and deployment should remain: Deploy from a branch → main → /(root). No paid hosting or domain is needed.
 
-TEST AFTER PUBLISH
-Open: https://gyanvergeinternational.github.io/Gyanverge-platform/
-Then test Courses, Exam Prep, Study Material, Quiz Centre, Student Login and Contact from the top menu.
-Sitemap: https://gyanvergeinternational.github.io/Gyanverge-platform/sitemap.xml
+POST-PUBLISH TESTS
+- Home, Learning Centre, Courses, Exam Prep, Study Material, Quiz Centre, About, Contact and Privacy pages open.
+- Mobile menu opens and closes.
+- WhatsApp and email links open correctly.
+- Student registration uses a parent/guardian email and requires email verification.
+- After verification, sign-in opens the student dashboard. Direct dashboard access redirects to login unless a verified account is signed in.
+- Sign out returns to the login page.
+
+IMPORTANT SECURITY LIMITS
+- Student Dashboard is now gated by Firebase Authentication, but it is still a starter learning hub. It does not yet provide private course records, uploaded files or cross-device progress sync.
+- Staff Portal is a preview only. It does not grant owner/teacher permissions and must not be used to view or manage student data.
+- The Firestore rules in firestore.rules are only a local file until separately published in Firebase Console. Verify the deployed rules there before storing any student information.
+- Never publish service-account keys, passwords, OTPs or private credentials. The Firebase web config is client-side configuration; Firestore rules and Authentication controls must protect data.
+- Do not enable Firebase billing. Keep the project on the free Spark plan.
+- Social profiles have not been guessed. Only the verified WhatsApp and official email links are active. Add Instagram/YouTube/Facebook/etc. only after the owner supplies the exact official profile URLs.
+
+SEO
+The sitemap includes public information pages only. Login and dashboard pages are marked noindex and are not listed in the sitemap. After deployment, submit https://gyanvergeinternational.github.io/Gyanverge-platform/sitemap.xml in Google Search Console. Indexing is not guaranteed.

@@ -1,0 +1,1 @@
+(function(){const links=window.GYANVERGE_SOCIAL_LINKS||{};const box=document.getElementById('socialLinks');if(!box)return;Object.entries(links).forEach(([name,url])=>{if(url&&/^https:\/\//i.test(url)){const a=document.createElement('a');a.href=url;a.textContent=name[0].toUpperCase()+name.slice(1);a.target='_blank';a.rel='noopener noreferrer';box.appendChild(a)}})})();
