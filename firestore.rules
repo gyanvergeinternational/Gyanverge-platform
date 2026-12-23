@@ -101,6 +101,13 @@ service cloud.firestore {
               && get(/databases/$(database)/documents/batches/$(bid)).data.published == true);
         allow write: if isAdmin();
       }
+      match /tests/{tid} {
+        allow read: if (isAdmin()
+          || (verified() && exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + bid)))
+          || (get(/databases/$(database)/documents/batches/$(bid)).data.price == 0
+              && get(/databases/$(database)/documents/batches/$(bid)).data.published == true));
+        allow write: if isAdmin();
+      }
     }
     match /enrollments/{eid} {
       allow read: if verified() && (resource.data.uid == request.auth.uid || isAdmin());
@@ -123,6 +130,34 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['approved', 'rejected'];
+      allow delete: if false;
+    }
+
+    match /results/{rid} {
+      allow create: if verified()
+        && request.resource.data.keys().hasOnly(['uid', 'batchId', 'testId', 'testTitle', 'score', 'total', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.score is int && request.resource.data.total is int
+        && request.resource.data.score >= 0 && request.resource.data.score <= request.resource.data.total
+        && request.resource.data.total <= 100
+        && request.resource.data.createdAt == request.time;
+      allow read: if verified() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if false;
+    }
+    match /doubts/{did} {
+      allow create: if verified()
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'subject', 'text', 'status', 'answer', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'open'
+        && request.resource.data.answer == ''
+        && request.resource.data.text is string && request.resource.data.text.size() > 4 && request.resource.data.text.size() <= 600
+        && request.resource.data.subject is string && request.resource.data.subject.size() <= 40
+        && request.resource.data.createdAt == request.time;
+      allow read: if verified() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer', 'status'])
+        && request.resource.data.answer.size() <= 2000;
       allow delete: if false;
     }
 
