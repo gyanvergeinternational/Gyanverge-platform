@@ -6,6 +6,11 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Email must be verified (proves the parent owns the address).
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
     match /profiles/{uid} {
       allow create: if signedIn()
         && request.auth.uid == uid
@@ -19,17 +24,23 @@ service cloud.firestore {
         && request.resource.data.guardianEmail == request.auth.token.email
         && request.resource.data.learnerName is string
         && request.resource.data.gradeLevel is string
+        && request.resource.data.learnerName.size() <= 40
+        && request.resource.data.gradeLevel.size() <= 10
         && request.resource.data.createdAt == request.time;
 
-      allow read: if signedIn() && request.auth.uid == uid;
+      allow read: if verified() && request.auth.uid == uid;
 
       // A user cannot promote their own role or change their guardian email.
-      allow update: if signedIn()
+      allow update: if verified()
         && request.auth.uid == uid
         && request.resource.data.role == resource.data.role
         && request.resource.data.guardianEmail == resource.data.guardianEmail
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['learnerName', 'gradeLevel']);
+          .hasOnly(['learnerName', 'gradeLevel'])
+        && request.resource.data.learnerName is string
+        && request.resource.data.learnerName.size() <= 40
+        && request.resource.data.gradeLevel is string
+        && request.resource.data.gradeLevel.size() <= 10;
 
       allow delete: if false;
     }
@@ -49,7 +60,7 @@ service cloud.firestore {
     // Student can submit and read only their own text response.
     // Teacher review access is intentionally not enabled in this starter ruleset.
     match /submissions/{submissionId} {
-      allow create: if signedIn()
+      allow create: if verified()
         && request.resource.data.keys().hasOnly([
           'assignmentId', 'studentUid', 'answerText', 'submittedAt'
         ])
@@ -63,8 +74,56 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/assignments/$(request.resource.data.assignmentId))
         && get(/databases/$(database)/documents/assignments/$(request.resource.data.assignmentId)).data.published == true;
 
-      allow read: if signedIn() && resource.data.studentUid == request.auth.uid;
+      allow read: if verified() && resource.data.studentUid == request.auth.uid;
       allow update, delete: if false;
+    }
+
+    function isAdmin() {
+      return verified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Owner is listed in admins/{uid}, created by hand in the Firebase console.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /batches/{bid} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+      match /lessons/{lid} {
+        allow read: if isAdmin()
+          || (verified() && exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + bid)))
+          || (get(/databases/$(database)/documents/batches/$(bid)).data.price == 0
+              && get(/databases/$(database)/documents/batches/$(bid)).data.published == true);
+        allow write: if isAdmin();
+      }
+    }
+    match /enrollments/{eid} {
+      allow read: if verified() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['uid', 'batchId', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+    match /payments/{pid} {
+      allow create: if verified()
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'batchId', 'batchTitle', 'amount', 'utr', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'pending'
+        && request.resource.data.utr is string
+        && request.resource.data.utr.size() >= 8 && request.resource.data.utr.size() <= 30
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.amount > 0
+        && request.resource.data.amount == get(/databases/$(database)/documents/batches/$(request.resource.data.batchId)).data.price;
+      allow read: if verified() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['approved', 'rejected'];
+      allow delete: if false;
     }
 
     // Default deny: no other collection is accessible from the public client.
