@@ -14,10 +14,12 @@ const okUrl = u => typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u);
 const tagOf = b => (b.kind === "notes" ? t("Notes") : t("Batch")) + " · " + b.category;
 const form = e => { e.preventDefault(); return Object.fromEntries(new FormData(e.target)); };
 let isAdmin = false;
-const HI = {"Batches": "बैच", "Notes": "नोट्स", "Batch": "बैच", "Doubts": "डाउट्स", "My learning": "मेरी पढ़ाई", "Log in": "लॉग इन", "Sign out": "साइन आउट", "Learn with a plan.": "योजना के साथ पढ़ें।", "Score with confidence.": "आत्मविश्वास के साथ अंक पाएँ।", "Batches, notes and practice for Classes 5–12 and competitive exams. Start with free lessons and upgrade when you are ready.": "कक्षा 5–12 और प्रतियोगी परीक्षाओं के लिए बैच, नोट्स और अभ्यास। मुफ़्त लेसन से शुरू करें, तैयार होने पर आगे बढ़ें।", "Explore all batches": "सभी बैच देखें", "Featured": "चुने हुए बैच", "Batches and notes": "बैच और नोट्स", "All": "सभी", "Nothing here yet.": "अभी यहाँ कुछ नहीं है।", "New batches are being prepared. Check back soon.": "नए बैच तैयार हो रहे हैं। जल्द ही देखें।", "Log in to buy": "खरीदने के लिए लॉग इन करें", "Free": "मुफ़्त", "Lessons": "लेसन", "Your notes": "आपके नोट्स", "Lessons will be added soon.": "लेसन जल्द जोड़े जाएँगे।", "Your payment is waiting for verification. Access opens as soon as GYANVERGE approves it.": "आपका भुगतान जाँच के लिए लंबित है। GYANVERGE की मंज़ूरी मिलते ही एक्सेस खुल जाएगा।", "Pay with UPI app": "UPI ऐप से भुगतान करें", "1. Pay exactly {p} to UPI ID {u}.": "1. UPI ID {u} पर ठीक {p} का भुगतान करें।", "2. Enter the transaction ID below. 3. Access opens after GYANVERGE verifies the payment.": "2. नीचे ट्रांज़ैक्शन ID डालें। 3. भुगतान की जाँच के बाद एक्सेस खुल जाएगा।", "UPI transaction ID (UTR) from your payment app": "पेमेंट ऐप में दिखने वाली UPI ट्रांज़ैक्शन ID (UTR)", "I have paid, submit for verification": "मैंने भुगतान कर दिया, जाँच के लिए भेजें", "Create account": "खाता बनाएँ", "Parent / guardian email": "अभिभावक का ईमेल", "Password": "पासवर्ड", "Forgot password?": "पासवर्ड भूल गए?", "Learner first name": "विद्यार्थी का नाम", "Class": "कक्षा", "Choose": "चुनें", "Password (8+ characters)": "पासवर्ड (8+ अक्षर)", "I am the learner's parent or legal guardian.": "मैं विद्यार्थी का अभिभावक हूँ।", "My batches and notes": "मेरे बैच और नोट्स", "My results": "मेरे नतीजे", "My payments": "मेरे भुगतान", "No paid batches or notes yet. Explore the catalogue.": "अभी कोई खरीदा हुआ बैच या नोट्स नहीं है। कैटलॉग देखें।", "No payments yet.": "अभी कोई भुगतान नहीं।", "No test results yet.": "अभी कोई टेस्ट नतीजा नहीं।", "pending": "जाँच जारी", "approved": "मंज़ूर", "rejected": "अस्वीकृत", "Privacy": "गोपनीयता", "Contact": "संपर्क", "Ask a doubt": "डाउट पूछें", "Subject": "विषय", "Your question": "आपका सवाल", "Send doubt": "डाउट भेजें", "Your doubts": "आपके डाउट्स", "No doubts yet.": "अभी कोई डाउट नहीं।", "Doubt sent. A teacher will reply here.": "डाउट भेज दिया गया। शिक्षक का जवाब यहीं मिलेगा।", "Could not send. Please try again.": "भेजा नहीं जा सका। कृपया फिर कोशिश करें।", "Waiting for a teacher's answer.": "शिक्षक के उत्तर की प्रतीक्षा है।", "Answer:": "उत्तर:", "Submit test": "टेस्ट जमा करें", "You scored {s} out of {n}.": "आपने {n} में से {s} अंक पाए।", "Log in to save your results.": "नतीजे सेव करने के लिए लॉग इन करें।", "Correct answer: ": "सही उत्तर: ", "This test was not found or is locked.": "यह टेस्ट नहीं मिला या लॉक है।", "Back to the batch": "बैच पर वापस जाएँ"};
+const HI = {"Live": "लाइव", "About": "हमारे बारे में", "Install app": "ऐप इंस्टॉल करें", "How it works": "यह कैसे काम करता है", "Pick a batch": "बैच चुनें", "Browse free and paid batches for your class or exam.": "अपनी कक्षा या परीक्षा के लिए मुफ़्त और पेड बैच देखें।", "Learn and practise": "सीखें और अभ्यास करें", "Watch lessons, read notes and take tests.": "लेसन देखें, नोट्स पढ़ें और टेस्ट दें।", "Ask doubts": "डाउट पूछें", "Get answers from a teacher inside your account.": "अपने अकाउंट में ही शिक्षक से जवाब पाएँ।", "Live classes": "लाइव क्लास", "Live now": "अभी लाइव", "Upcoming": "आने वाली", "Join class": "क्लास में जुड़ें", "Watch here": "यहीं देखें", "No live classes scheduled. Check back soon.": "अभी कोई लाइव क्लास तय नहीं है। जल्द देखें।", "Log in to see live classes of your paid batches.": "अपने पेड बैच की लाइव क्लास देखने के लिए लॉग इन करें।", "Contact GYANVERGE": "GYANVERGE से संपर्क करें", "Send a parent enquiry": "अभिभावक पूछताछ भेजें", "Parent / guardian name": "अभिभावक का नाम", "What do you need help with?": "आपको किस चीज़ में मदद चाहिए?", "Send on WhatsApp": "WhatsApp पर भेजें", "Send by email": "ईमेल से भेजें", "Learner class": "विद्यार्थी की कक्षा", "This website stores nothing. Your app opens with the message ready for you to send.": "यह वेबसाइट कुछ भी सेव नहीं करती। आपका ऐप संदेश तैयार करके खुलेगा, आप बस भेज दें।", "Batches": "बैच", "Notes": "नोट्स", "Batch": "बैच", "Doubts": "डाउट्स", "My learning": "मेरी पढ़ाई", "Log in": "लॉग इन", "Sign out": "साइन आउट", "Learn with a plan.": "योजना के साथ पढ़ें।", "Score with confidence.": "आत्मविश्वास के साथ अंक पाएँ।", "Batches, notes and practice for Classes 5–12 and competitive exams. Start with free lessons and upgrade when you are ready.": "कक्षा 5–12 और प्रतियोगी परीक्षाओं के लिए बैच, नोट्स और अभ्यास। मुफ़्त लेसन से शुरू करें, तैयार होने पर आगे बढ़ें।", "Explore all batches": "सभी बैच देखें", "Featured": "चुने हुए बैच", "Batches and notes": "बैच और नोट्स", "All": "सभी", "Nothing here yet.": "अभी यहाँ कुछ नहीं है।", "New batches are being prepared. Check back soon.": "नए बैच तैयार हो रहे हैं। जल्द ही देखें।", "Log in to buy": "खरीदने के लिए लॉग इन करें", "Free": "मुफ़्त", "Lessons": "लेसन", "Your notes": "आपके नोट्स", "Lessons will be added soon.": "लेसन जल्द जोड़े जाएँगे।", "Your payment is waiting for verification. Access opens as soon as GYANVERGE approves it.": "आपका भुगतान जाँच के लिए लंबित है। GYANVERGE की मंज़ूरी मिलते ही एक्सेस खुल जाएगा।", "Pay with UPI app": "UPI ऐप से भुगतान करें", "1. Pay exactly {p} to UPI ID {u}.": "1. UPI ID {u} पर ठीक {p} का भुगतान करें।", "2. Enter the transaction ID below. 3. Access opens after GYANVERGE verifies the payment.": "2. नीचे ट्रांज़ैक्शन ID डालें। 3. भुगतान की जाँच के बाद एक्सेस खुल जाएगा।", "UPI transaction ID (UTR) from your payment app": "पेमेंट ऐप में दिखने वाली UPI ट्रांज़ैक्शन ID (UTR)", "I have paid, submit for verification": "मैंने भुगतान कर दिया, जाँच के लिए भेजें", "Create account": "खाता बनाएँ", "Parent / guardian email": "अभिभावक का ईमेल", "Password": "पासवर्ड", "Forgot password?": "पासवर्ड भूल गए?", "Learner first name": "विद्यार्थी का नाम", "Class": "कक्षा", "Choose": "चुनें", "Password (8+ characters)": "पासवर्ड (8+ अक्षर)", "I am the learner's parent or legal guardian.": "मैं विद्यार्थी का अभिभावक हूँ।", "My batches and notes": "मेरे बैच और नोट्स", "My results": "मेरे नतीजे", "My payments": "मेरे भुगतान", "No paid batches or notes yet. Explore the catalogue.": "अभी कोई खरीदा हुआ बैच या नोट्स नहीं है। कैटलॉग देखें।", "No payments yet.": "अभी कोई भुगतान नहीं।", "No test results yet.": "अभी कोई टेस्ट नतीजा नहीं।", "pending": "जाँच जारी", "approved": "मंज़ूर", "rejected": "अस्वीकृत", "Privacy": "गोपनीयता", "Contact": "संपर्क", "Ask a doubt": "डाउट पूछें", "Subject": "विषय", "Your question": "आपका सवाल", "Send doubt": "डाउट भेजें", "Your doubts": "आपके डाउट्स", "No doubts yet.": "अभी कोई डाउट नहीं।", "Doubt sent. A teacher will reply here.": "डाउट भेज दिया गया। शिक्षक का जवाब यहीं मिलेगा।", "Could not send. Please try again.": "भेजा नहीं जा सका। कृपया फिर कोशिश करें।", "Waiting for a teacher's answer.": "शिक्षक के उत्तर की प्रतीक्षा है।", "Answer:": "उत्तर:", "Submit test": "टेस्ट जमा करें", "You scored {s} out of {n}.": "आपने {n} में से {s} अंक पाए।", "Log in to save your results.": "नतीजे सेव करने के लिए लॉग इन करें।", "Correct answer: ": "सही उत्तर: ", "This test was not found or is locked.": "यह टेस्ट नहीं मिला या लॉक है।", "Back to the batch": "बैच पर वापस जाएँ"};
 let lang = "en"; try { lang = localStorage.getItem("gv_lang") === "hi" ? "hi" : "en"; } catch (e) {}
 const t = (s, v = {}) => ((lang === "hi" && HI[s]) || s).replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
 const byNew = (a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
+const ytId = u => { const m = String(u).match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/); return m && m[1]; };
+const watch = (box, url) => { const id = ytId(url); if (!id) return false; box.replaceChildren(h("iframe", { src: "https://www.youtube-nocookie.com/embed/" + id + "?rel=0", title: "Video player", allow: "accelerometer; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin", loading: "lazy" })); box.scrollIntoView({ behavior: "smooth", block: "center" }); return true; };
 if (lang === "hi") {
   document.documentElement.lang = "hi";
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), ns = [];
@@ -54,8 +56,9 @@ async function detail(id, user) {
   box.replaceChildren(h("div", { class: "tag", text: tagOf(b) }), h("h1", { text: b.title }), h("p", { text: b.description || "" }), h("div", { class: "price", text: rupee(b.price) }), area);
   const lessons = async () => {
     const ls = (await getDocs(query(collection(db, "batches", id, "lessons"), orderBy("order")))).docs.map(d => d.data()).filter(l => okUrl(l.url));
+    const player = h("div", { class: "player" });
     const ts = (await getDocs(collection(db, "batches", id, "tests")).catch(() => ({ docs: [] }))).docs.map(d => h("p", {}, h("a", { href: "test.html?b=" + encodeURIComponent(id) + "&t=" + encodeURIComponent(d.id), text: "📝 " + d.data().title })));
-    area.replaceChildren(h("h2", { text: b.kind === "notes" ? t("Your notes") : t("Lessons") }), ...(ls.length ? ls.map(l => h("p", {}, h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", text: ({ video: "▶ ", pdf: "📄 " }[l.type] || "🔗 ") + l.title }))) : [h("p", { text: t("Lessons will be added soon.") })]), ...ts);
+    area.replaceChildren(h("h2", { text: b.kind === "notes" ? t("Your notes") : t("Lessons") }), player, ...(ls.length ? ls.map(l => { const a = h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", text: ({ video: "▶ ", pdf: "📄 " }[l.type] || "🔗 ") + l.title }); a.onclick = ev => { if (l.type === "video" && watch(player, l.url)) ev.preventDefault(); }; return h("p", {}, a); }) : [h("p", { text: t("Lessons will be added soon.") })]), ...ts);
   };
   if (!(b.price > 0) || isAdmin) return lessons();
   if (!user) return area.replaceChildren(h("a", { class: "btn p", href: "login.html?next=" + encodeURIComponent("batches.html?id=" + id), text: t("Log in to buy") }));
@@ -124,6 +127,20 @@ const pages = {
     const ps = (await getDocs(query(collection(db, "payments"), where("uid", "==", user.uid)))).docs.map(d => d.data());
     $("#pays").replaceChildren(...(ps.length ? ps.map(p => h("p", { text: `${p.batchTitle} · ₹${p.amount} · ${t(p.status)}` })) : [h("p", { text: t("No payments yet.") })]));
   },
+  live: async user => {
+    const all = await loadBatches(), titles = Object.fromEntries(all.map(([i, b]) => [i, b.title]));
+    let ids = all.filter(([, b]) => !(b.price > 0)).map(([i]) => i);
+    if (user) { const en = (await getDocs(query(collection(db, "enrollments"), where("uid", "==", user.uid)))).docs.map(d => d.data().batchId); ids = [...new Set([...ids, ...en])]; }
+    const rows = (await Promise.all(ids.slice(0, 30).map(async i => (await getDocs(collection(db, "batches", i, "live")).catch(() => ({ docs: [] }))).docs.map(d => ({ ...d.data(), batch: titles[i] || "" }))))).flat()
+      .filter(x => okUrl(x.url) && x.startsAt && Date.now() - Date.parse(x.startsAt) < 3 * 36e5).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+    $("#lv").replaceChildren(...(rows.length ? rows.map(x => {
+      const st = Date.parse(x.startsAt), box = h("div", { class: "player" });
+      const kids = [h("p", { class: "tag", text: (Date.now() >= st ? t("Live now") : t("Upcoming")) + " · " + x.batch }), h("h3", { text: x.title }), h("p", { text: new Date(st).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) }), h("a", { class: "btn p", href: x.url, target: "_blank", rel: "noopener noreferrer", text: t("Join class") })];
+      if (ytId(x.url)) { const b = h("button", { type: "button", text: t("Watch here") }); b.onclick = () => watch(box, x.url); kids.push(" ", b); }
+      return h("div", { class: "box" }, ...kids, box);
+    }) : [h("p", { text: t("No live classes scheduled. Check back soon.") })]));
+    $("#lvnote").hidden = !!user;
+  },
   test: async user => {
     const p = new URLSearchParams(location.search), b = p.get("b"), id = p.get("t");
     $("#back").href = "batches.html?id=" + encodeURIComponent(b || "");
@@ -158,7 +175,7 @@ const pages = {
     const ok = !!user && isAdmin; $("#adminBody").hidden = !ok; $("#denied").hidden = ok; if (!ok) return;
     const fill = (el, l) => el.replaceChildren(...l.map(([v, t]) => h("option", { value: v, text: t })));
     fill($("#bCat"), CATS.map(c => [c, c]));
-    const refresh = async () => { const l = (await getDocs(collection(db, "batches"))).docs.map(d => [d.id, d.data().title]); fill($("#lB"), l); fill($("#tB"), l); };
+    const refresh = async () => { const l = (await getDocs(collection(db, "batches"))).docs.map(d => [d.id, d.data().title]); fill($("#lB"), l); fill($("#tB"), l); fill($("#vB"), l); };
     const pay = async () => {
       const ds = (await getDocs(query(collection(db, "payments"), where("status", "==", "pending")))).docs;
       $("#pending").replaceChildren(...(ds.length ? ds.map(d => {
@@ -189,6 +206,12 @@ const pages = {
       await addDoc(collection(db, "batches", d.batch, "tests"), { title: d.title.trim(), questions: qs, createdAt: serverTimestamp() });
       e.target.reset(); say(`Test saved with ${qs.length} questions.`);
     };
+    $("#fV").onsubmit = async e => {
+      const d = form(e), at = new Date(d.at);
+      if (isNaN(at) || !okUrl(d.url.trim())) return say("Choose a valid date and time, and an https:// link.", true);
+      await addDoc(collection(db, "batches", d.batch, "live"), { title: d.title.trim(), startsAt: at.toISOString(), url: d.url.trim(), createdAt: serverTimestamp() });
+      e.target.reset(); say("Live class scheduled.");
+    };
     await Promise.all([refresh(), pay(), dq()]);
   }
 };
@@ -202,3 +225,13 @@ onAuthStateChanged(auth, async u => {
   $("#adminLink").hidden = !isAdmin;
   try { await pages[document.body.dataset.page]?.(user); } catch (e) { console.warn(e.code || e.message); say("Something went wrong. Please refresh and try again.", true); }
 });
+
+document.getElementById("wa")?.addEventListener("submit", e => {
+  e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+  const text = encodeURIComponent(`Hello GYANVERGE, I am ${d.name}.\nLearner: ${d.grade}\n${d.msg}`);
+  if (e.submitter?.value === "mail") location.href = `mailto:gyanvergeofficial@gmail.com?subject=Parent%20enquiry&body=${text}`;
+  else window.open(`https://wa.me/919142047849?text=${text}`, "_blank", "noopener");
+});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+let installEv; addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e; $("#install").hidden = false; });
+$("#install").onclick = () => { if (installEv) { installEv.prompt(); installEv = null; $("#install").hidden = true; } };

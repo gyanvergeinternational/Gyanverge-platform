@@ -108,6 +108,13 @@ service cloud.firestore {
               && get(/databases/$(database)/documents/batches/$(bid)).data.published == true));
         allow write: if isAdmin();
       }
+      match /live/{lid} {
+        allow read: if (isAdmin()
+          || (verified() && exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + bid)))
+          || (get(/databases/$(database)/documents/batches/$(bid)).data.price == 0
+              && get(/databases/$(database)/documents/batches/$(bid)).data.published == true));
+        allow write: if isAdmin();
+      }
     }
     match /enrollments/{eid} {
       allow read: if verified() && (resource.data.uid == request.auth.uid || isAdmin());

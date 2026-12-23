@@ -1,0 +1,12 @@
+# Keep internal notes, the rules file and the retired old-site files off the live website.
+exclude:
+  - firestore.rules
+  - DEPLOYMENT_CHECKLIST.txt
+  - MULTI_PAGE_UPLOAD_GUIDE.txt
+  - styles.css
+  - multi-page.css
+  - script.js
+  - firebase-app.js
+  - dashboard-auth.js
+  - social-links.js
+  - social-links-loader.js
