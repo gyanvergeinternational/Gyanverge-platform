@@ -45,39 +45,6 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Publicly published course descriptions only.
-    match /courses/{courseId} {
-      allow read: if resource.data.published == true;
-      allow write: if false;
-    }
-
-    // Public assignment instructions only. Do not store private student files here.
-    match /assignments/{assignmentId} {
-      allow read: if resource.data.published == true;
-      allow write: if false;
-    }
-
-    // Student can submit and read only their own text response.
-    // Teacher review access is intentionally not enabled in this starter ruleset.
-    match /submissions/{submissionId} {
-      allow create: if verified()
-        && request.resource.data.keys().hasOnly([
-          'assignmentId', 'studentUid', 'answerText', 'submittedAt'
-        ])
-        && request.resource.data.keys().hasAll([
-          'assignmentId', 'studentUid', 'answerText', 'submittedAt'
-        ])
-        && request.resource.data.studentUid == request.auth.uid
-        && request.resource.data.answerText is string
-        && request.resource.data.answerText.size() <= 5000
-        && request.resource.data.submittedAt == request.time
-        && exists(/databases/$(database)/documents/assignments/$(request.resource.data.assignmentId))
-        && get(/databases/$(database)/documents/assignments/$(request.resource.data.assignmentId)).data.published == true;
-
-      allow read: if verified() && resource.data.studentUid == request.auth.uid;
-      allow update, delete: if false;
-    }
-
     function isAdmin() {
       return verified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
@@ -92,7 +59,7 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
-    match /settings/{docId} {
+    match /settings/payment {
       allow read: if true;
       allow write: if isAdmin();
     }
@@ -129,7 +96,9 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
     match /payments/{pid} {
+      // One payment record per student and batch (id = uid_batchId) keeps spam bounded.
       allow create: if verified()
+        && pid == request.auth.uid + '_' + request.resource.data.batchId
         && request.resource.data.keys().hasOnly(['uid', 'email', 'batchId', 'batchTitle', 'amount', 'utr', 'status', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email == request.auth.token.email
@@ -143,9 +112,17 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['approved', 'rejected'];
+      // After a rejection the student may send a corrected transaction ID.
+      allow update: if verified()
+        && resource.data.uid == request.auth.uid
+        && resource.data.status == 'rejected'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['utr', 'status', 'createdAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.utr is string
+        && request.resource.data.utr.size() >= 8 && request.resource.data.utr.size() <= 30
+        && request.resource.data.createdAt == request.time;
       allow delete: if false;
     }
-
     match /results/{rid} {
       allow create: if verified()
         && request.resource.data.keys().hasOnly(['uid', 'batchId', 'testId', 'testTitle', 'score', 'total', 'createdAt'])
@@ -153,6 +130,7 @@ service cloud.firestore {
         && request.resource.data.score is int && request.resource.data.total is int
         && request.resource.data.score >= 0 && request.resource.data.score <= request.resource.data.total
         && request.resource.data.total <= 100
+        && (enrolled(request.resource.data.batchId) || isAdmin())
         && request.resource.data.createdAt == request.time;
       allow read: if verified() && (resource.data.uid == request.auth.uid || isAdmin());
       allow update, delete: if false;

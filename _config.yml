@@ -10,3 +10,4 @@ exclude:
   - dashboard-auth.js
   - social-links.js
   - social-links-loader.js
+  - README.md
