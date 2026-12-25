@@ -11,7 +11,7 @@ This repository is public. Never put passwords, service-account files or private
 - `_config.yml` hides non-website files from GitHub Pages.
 
 ## Data in Firestore
-`batches/{id}` (+ `lessons`, `tests`, `live`), `enrollments/{uid_batchId}`, `payments/{uid_batchId}`, `results`, `doubts`, `profiles/{uid}`, `settings/payment`, `admins/{uid}` (created by hand in the console).
+`batches/{id}` (+ `lessons`, `tests`, `live`), `enrollments/{uid_batchId}`, `payments/{uid_batchId}`, `results`, `doubts`, `students/{uid}`, `studentIds/{id}`, `settings/payment`, `settings/site`, `admins/{uid}` (created by hand in the console).
 
 ## Rules of thumb for future changes
 - Every new collection needs a rule. Anything without a rule is denied.

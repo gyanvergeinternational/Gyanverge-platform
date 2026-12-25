@@ -6,63 +6,86 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Email must be verified (proves the parent owns the address).
     function verified() {
       return request.auth != null && request.auth.token.email_verified == true;
-    }
-
-    match /profiles/{uid} {
-      allow create: if signedIn()
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly([
-          'learnerName', 'gradeLevel', 'guardianEmail', 'role', 'createdAt'
-        ])
-        && request.resource.data.keys().hasAll([
-          'learnerName', 'gradeLevel', 'guardianEmail', 'role', 'createdAt'
-        ])
-        && request.resource.data.role == 'student'
-        && request.resource.data.guardianEmail == request.auth.token.email
-        && request.resource.data.learnerName is string
-        && request.resource.data.gradeLevel is string
-        && request.resource.data.learnerName.size() <= 40
-        && request.resource.data.gradeLevel.size() <= 10
-        && request.resource.data.createdAt == request.time;
-
-      allow read: if verified() && request.auth.uid == uid;
-
-      // A user cannot promote their own role or change their guardian email.
-      allow update: if verified()
-        && request.auth.uid == uid
-        && request.resource.data.role == resource.data.role
-        && request.resource.data.guardianEmail == resource.data.guardianEmail
-        && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['learnerName', 'gradeLevel'])
-        && request.resource.data.learnerName is string
-        && request.resource.data.learnerName.size() <= 40
-        && request.resource.data.gradeLevel is string
-        && request.resource.data.gradeLevel.size() <= 10;
-
-      allow delete: if false;
     }
 
     function isAdmin() {
       return verified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
-    // Enrolled = an enrollment record exists for this student and batch.
+    // Enrolled = an enrollment record exists for this student and batch and has not expired.
     function enrolled(bid) {
-      return verified() && exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + bid));
+      return verified()
+        && exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + bid))
+        && (get(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + bid)).data.get('expiresAt', null) == null
+            || get(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + bid)).data.expiresAt > request.time);
     }
 
-    // Owner is listed in admins/{uid}, created by hand in the Firebase console.
+    // Size and type limits for a student profile.
+    function okStudent(d) {
+      return d.studentName is string
+        && d.studentName.size() >= 2 && d.studentName.size() <= 60
+        && d.get('mobile', '').size() <= 15
+        && d.get('dob', '').size() <= 10
+        && d.get('gender', '').size() <= 20
+        && d.get('gradeLevel', '').size() <= 12
+        && d.get('gradeOther', '').size() <= 30
+        && d.get('state', '').size() <= 40
+        && d.get('country', '').size() <= 40
+        && d.get('parentName', '').size() <= 60
+        && d.get('parentEmail', '').size() <= 100
+        && d.get('parentMobile', '').size() <= 15
+        && d.get('profileComplete', false) is bool;
+    }
+
+    // The owner is listed in admins/{uid}, created by hand in the Firebase console.
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
+
     match /settings/payment {
       allow read: if true;
       allow write: if isAdmin();
     }
+    match /settings/site {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // One profile per student. Only the student (and the owner) can read it.
+    match /students/{uid} {
+      allow read: if verified() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['studentName', 'studentId', 'email', 'role', 'consentAt', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['studentName', 'studentId', 'email', 'role', 'consentAt', 'createdAt', 'dob', 'gender', 'mobile', 'gradeLevel', 'gradeOther', 'state', 'country', 'parentName', 'parentEmail', 'parentMobile', 'profileComplete', 'updatedAt'])
+        && request.resource.data.role == 'student'
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.studentId.matches('^GV[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.consentAt == request.time
+        && request.resource.data.createdAt == request.time
+        && okStudent(request.resource.data);
+      allow update: if verified() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['studentName', 'dob', 'gender', 'mobile', 'gradeLevel', 'gradeOther', 'state', 'country', 'parentName', 'parentEmail', 'parentMobile', 'profileComplete', 'updatedAt'])
+        && okStudent(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Student ID to email lookup, so a student can log in with the ID. IDs are long and random;
+    // anyone can read ONE record if they already know its ID, but nobody can list them.
+    match /studentIds/{sid} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && sid.matches('^GV[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(['uid', 'email'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email;
+      allow update, delete: if false;
+    }
+
     match /batches/{bid} {
       allow read: if isAdmin() || resource.data.published == true;
       allow write: if isAdmin();
@@ -79,22 +102,26 @@ service cloud.firestore {
         allow write: if isAdmin();
       }
     }
+
     match /enrollments/{eid} {
       // Document ids are uid_batchId, so a missing record can still be checked by id.
       allow get: if verified() && (eid.matches(request.auth.uid + '_.*') || isAdmin());
       allow list: if verified() && (resource.data.uid == request.auth.uid || isAdmin());
-      // The owner can enrol anyone (payment approved); a student can enrol only in a free, published batch.
+      // The owner can enrol anyone (payment approved). A student can enrol only in a free, published batch, with no expiry.
       allow create: if verified()
-        && request.resource.data.keys().hasOnly(['uid', 'batchId', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'batchId', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'batchId', 'createdAt', 'expiresAt'])
         && (isAdmin()
           || (request.resource.data.uid == request.auth.uid
               && eid == request.auth.uid + '_' + request.resource.data.batchId
               && request.resource.data.createdAt == request.time
+              && request.resource.data.get('expiresAt', null) == null
               && get(/databases/$(database)/documents/batches/$(request.resource.data.batchId)).data.price == 0
               && get(/databases/$(database)/documents/batches/$(request.resource.data.batchId)).data.published == true));
-      allow update: if isAdmin() && request.resource.data.keys().hasOnly(['uid', 'batchId', 'createdAt']);
+      allow update: if isAdmin() && request.resource.data.keys().hasOnly(['uid', 'batchId', 'createdAt', 'expiresAt']);
       allow delete: if isAdmin();
     }
+
     match /payments/{pid} {
       // One payment record per student and batch (id = uid_batchId) keeps spam bounded.
       allow create: if verified()
@@ -112,17 +139,20 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['approved', 'rejected'];
-      // After a rejection the student may send a corrected transaction ID.
+      // After a rejection, or after an approved batch has expired, the student can pay again on the same record.
       allow update: if verified()
         && resource.data.uid == request.auth.uid
-        && resource.data.status == 'rejected'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['utr', 'status', 'createdAt'])
+        && (resource.data.status == 'rejected' || (resource.data.status == 'approved' && !enrolled(resource.data.batchId)))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['utr', 'status', 'createdAt', 'amount'])
         && request.resource.data.status == 'pending'
         && request.resource.data.utr is string
         && request.resource.data.utr.size() >= 8 && request.resource.data.utr.size() <= 30
-        && request.resource.data.createdAt == request.time;
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.amount > 0
+        && request.resource.data.amount == get(/databases/$(database)/documents/batches/$(resource.data.batchId)).data.price;
       allow delete: if false;
     }
+
     match /results/{rid} {
       allow create: if verified()
         && request.resource.data.keys().hasOnly(['uid', 'batchId', 'testId', 'testTitle', 'score', 'total', 'createdAt'])
